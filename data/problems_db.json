@@ -1,0 +1,630 @@
+[
+  {
+    "id": "cse2331-hw2-p3",
+    "title": "Master Theorem with Logarithmic Factor",
+    "conceptTag": "Master Theorem",
+    "difficulty": "Medium",
+    "statement": "Determine the tight asymptotic bound for $T(n) = 2T(n/2) + n \\log n$, and explain whether the three standard cases of the Master Theorem apply directly.",
+    "relatedCitations": [
+      {
+        "id": "lec04-p12",
+        "sourceFile": "Lecture_04_Recurrences.pdf",
+        "pageNumber": 12,
+        "topic": "Master Theorem",
+        "snippet": "Extended Master Theorem Case 2: For $T(n) = aT(n/b) + f(n)$ with $a \\ge 1$, $b > 1$, if $f(n) = \\Theta(n^{\\log_b a} (\\log n)^k)$ for $k \\ge 0$, then $T(n) = \\Theta(n^{\\log_b a} (\\log n)^{k+1})$."
+      },
+      {
+        "id": "lec04-p15",
+        "sourceFile": "Lecture_04_Recurrences.pdf",
+        "pageNumber": 15,
+        "topic": "Master Theorem",
+        "snippet": "Recursion Tree Verification: For $T(n) = 2T(n/2) + n \\log n$, depth is $\\log_2 n$ and per-level work is $n \\log n$, summing to $\\Theta(n \\log^2 n)$."
+      }
+    ]
+  },
+  {
+    "id": "cse2331-hw3-p2",
+    "title": "Amortized Cost of Dynamic Array Doubling",
+    "conceptTag": "Amortized Analysis",
+    "difficulty": "Easy",
+    "statement": "Suppose a dynamic array starts with capacity $1$ and doubles whenever full. Explain how the accounting method charges each push operation to achieve $O(1)$ amortized cost over $n$ insertions.",
+    "relatedCitations": [
+      {
+        "id": "lec06-p09",
+        "sourceFile": "Lecture_06_Amortized_Analysis.pdf",
+        "pageNumber": 9,
+        "topic": "Amortized Analysis",
+        "snippet": "Dynamic Array Doubling: Storing $2$ credits per insertion pays $O(1)$ for the current push and saves $1$ credit to cover future copy cost, yielding $O(1)$ amortized cost."
+      }
+    ]
+  },
+  {
+    "id": "cse2331-hw4-p1",
+    "title": "Min-Heap Property and Extract-Min Cost",
+    "conceptTag": "Priority Queues",
+    "difficulty": "Easy",
+    "statement": "State the min-heap invariant for a binary heap of size $n$ and explain why extract-min runs in $O(\\log n)$ worst-case time while preserving the heap shape.",
+    "relatedCitations": [
+      {
+        "id": "lec08-p11",
+        "sourceFile": "Lecture_08_Heaps_Priority_Queues.pdf",
+        "pageNumber": 11,
+        "topic": "Priority Queues",
+        "snippet": "Binary Heap Structure: A binary heap is a nearly complete binary tree in an array with $\\text{parent} \\le \\text{child}$, giving $O(1)$ peek min and $O(\\log n)$ extract-min."
+      }
+    ]
+  },
+  {
+    "id": "cse2331-hw5-p1",
+    "title": "Dijkstra Failure on Negative Edge Weights",
+    "conceptTag": "Shortest Paths",
+    "difficulty": "Easy",
+    "statement": "Construct a small directed graph with a negative-weight edge where Dijkstra's greedy algorithm produces an incorrect shortest-path distance, and explain which assumption fails.",
+    "relatedCitations": [
+      {
+        "id": "lec11-p08",
+        "sourceFile": "Lecture_11_Shortest_Paths.pdf",
+        "pageNumber": 8,
+        "topic": "Shortest Paths",
+        "snippet": "Dijkstra's algorithm requires $w(u, v) \\ge 0$ so extracting the minimum-distance vertex finalizes its shortest path."
+      }
+    ]
+  },
+  {
+    "id": "cse2331-hw6-p2",
+    "title": "Safe Edges and Kruskal's MST Complexity",
+    "conceptTag": "Minimum Spanning Trees",
+    "difficulty": "Medium",
+    "statement": "Using the cut property, explain why adding a minimum-weight edge crossing a cut is valid for building an MST, and state the time complexity of Kruskal's algorithm with a Disjoint Set.",
+    "relatedCitations": [
+      {
+        "id": "lec12-p14",
+        "sourceFile": "Lecture_12_Minimum_Spanning_Trees.pdf",
+        "pageNumber": 14,
+        "topic": "Minimum Spanning Trees",
+        "snippet": "Cut Property and Kruskal: A light edge crossing a cut respecting $A$ is safe. Kruskal runs in $O(|E| \\log |V|)$ time with Disjoint Set union-by-rank and path compression."
+      }
+    ]
+  },
+  {
+    "id": "cse2331-hw7-p4",
+    "title": "Reduction Direction and Independent Set to Clique",
+    "conceptTag": "Graph Reductions",
+    "difficulty": "Medium",
+    "statement": "To show Problem $B$ is at least as hard as Problem $A$ via polynomial-time reduction, which direction must the equivalence hold? Also state how Independent Set on $G$ relates to Clique on $\\overline{G}$.",
+    "relatedCitations": [
+      {
+        "id": "lec15-p05",
+        "sourceFile": "Lecture_15_Reductions.pdf",
+        "pageNumber": 5,
+        "topic": "Graph Reductions",
+        "snippet": "Polynomial-Time Reduction ($A \\le_p B$): Map any instance $x$ of $A$ to $y$ of $B$ in polynomial time such that $x$ is a YES-instance of $A$ iff $y$ is a YES-instance of $B$."
+      },
+      {
+        "id": "lec15-p10",
+        "sourceFile": "Lecture_15_Reductions.pdf",
+        "pageNumber": 10,
+        "topic": "Graph Reductions",
+        "snippet": "Independent Set and Clique Complement: In $G = (V, E)$, $S \\subseteq V$ is an independent set of size $k$ iff $S$ is a clique of size $k$ in $\\overline{G} = (V, \\overline{E})$."
+      }
+    ]
+  },
+  {
+    "id": "cse2331-graph-algorithms-homework-solutions-1-p1",
+    "title": "Graph Traversal Complexity Analysis",
+    "conceptTag": "Graph Traversal",
+    "difficulty": "Medium",
+    "statement": "Consider a graph algorithm runtime expression given by $T(m, n) = c + \\sum_{i=1}^{n} (c + \\sum_{j=1}^{\\deg(v_i)} (c + \\sum_{k=1}^{n} c))$. Simplify this expression and determine its asymptotic bound in terms of $\\Theta$-notation.",
+    "referenceSolution": "$T(m, n) = c + \\sum_{i=1}^{n} c + 2mc + cn = c + cn + 2cm + 2cmn = \\Theta(n + m + mn)$, which simplifies to $\\Theta(mn)$.",
+    "relatedCitations": [
+      {
+        "id": "lec10-p06",
+        "sourceFile": "Lecture_10_Graph_Traversal.pdf",
+        "pageNumber": 6,
+        "topic": "Graph Traversal",
+        "snippet": "BFS vs DFS on Unweighted Graphs: Breadth-First Search explores vertices level by level using a FIFO queue and computes shortest-path hop counts from a source in O(|V| + |E|) time on unweighted graphs; Depth-First Search uses a stack/recursion and classifies back edges to detect cycles in directed graphs."
+      }
+    ]
+  },
+  {
+    "id": "cse2331-graph-algorithms-homework-solutions-1-p2",
+    "title": "Heap Insertion Complexity in Graph Algorithms",
+    "conceptTag": "Graph Traversal",
+    "difficulty": "Hard",
+    "statement": "Evaluate the insertion cost function $T_{\\text{insert}}(m, n) = \\sum_{i=1}^{n} \\sum_{j=1}^{\\deg(v_j)} \\sum_{k=1}^{c + \\Theta(\\log(s))} $. Derive the tight lower and upper bounds for $T_{\\text{insert}}(m, n)$ and show that it evaluates to $\\Theta(mn \\log(mn))$.",
+    "referenceSolution": "By rewriting the nested sums over $s = 1$ to $2mn$, we obtain upper and lower bounds using integral/summation approximations: $T_{\\text{insert}}(m, n) \\leq \\sum_{s=1}^{2mn} (c + \\Theta(\\log(2mn))) = O(mn \\log(mn))$ and similarly $\\ge \\Omega(mn \\log(mn))$, resulting in $\\Theta(mn \\log(mn))$. ",
+    "relatedCitations": [
+      {
+        "id": "lec10-p06",
+        "sourceFile": "Lecture_10_Graph_Traversal.pdf",
+        "pageNumber": 6,
+        "topic": "Graph Traversal",
+        "snippet": "BFS vs DFS on Unweighted Graphs: Breadth-First Search explores vertices level by level using a FIFO queue and computes shortest-path hop counts from a source in O(|V| + |E|) time on unweighted graphs; Depth-First Search uses a stack/recursion and classifies back edges to detect cycles in directed graphs."
+      }
+    ]
+  },
+  {
+    "id": "cse2331-graph-algorithms-homework-solutions-1-p3",
+    "title": "Extract-Max Runtime on Graph Structures",
+    "conceptTag": "Graph Traversal",
+    "difficulty": "Hard",
+    "statement": "Given the extraction complexity function $T_{\\text{extract}}(m, n) = \\sum_{i=1}^{n} \\sum_{j=1}^{\\deg(v_i)} \\Theta(s) + c$, analyze the bounds for $T_{\\text{extract}}(m, n)$ and prove its asymptotic complexity is $\\Theta(m^2 n)$.",
+    "referenceSolution": "Expanding the summation yields $T_{\\text{extract}}(m, n) = \\sum_{k=0}^{2m-1} \\Theta(2mn-k) + c$. Bounding the sum from above and below yields $O(m^2 n)$ and $\\Omega(m^2 n)$, proving $T_{\\text{extract}}(m, n) = \\Theta(m^2 n)$.",
+    "relatedCitations": [
+      {
+        "id": "lec10-p06",
+        "sourceFile": "Lecture_10_Graph_Traversal.pdf",
+        "pageNumber": 6,
+        "topic": "Graph Traversal",
+        "snippet": "BFS vs DFS on Unweighted Graphs: Breadth-First Search explores vertices level by level using a FIFO queue and computes shortest-path hop counts from a source in O(|V| + |E|) time on unweighted graphs; Depth-First Search uses a stack/recursion and classifies back edges to detect cycles in directed graphs."
+      }
+    ]
+  },
+  {
+    "id": "cse2331-graph-algorithms-homework-solutions-1-p4",
+    "title": "Triangle Inequality and Shortest Path Bounds",
+    "conceptTag": "Graph Traversal",
+    "difficulty": "Medium",
+    "statement": "Using the Triangle Inequality on shortest path distances from a source vertex $v_1$, state the inequality relation for $\\text{dist}(v_x, v_y)$ in terms of $\\text{dist}(v_1, v_x)$ and $\\text{dist}(v_1, v_y)$. If $\\text{dist}(v_1, v_y) = 25$ and $\\text{dist}(v_1, v_z) = 19$, what can be deduced about $\\text{dist}(v_y, v_z)$?",
+    "referenceSolution": "By the Triangle Inequality, $\\text{dist}(v_y, v_z) \\geq |\\text{dist}(v_1, v_y) - \\text{dist}(v_1, v_z)|$. Substituting the values gives $\\text{dist}(v_y, v_z) \\geq |25 - 19| = 6$. Thus $6 \\leq \\text{dist}(v_y, v_z) \\leq 26$.",
+    "relatedCitations": [
+      {
+        "id": "lec10-p06",
+        "sourceFile": "Lecture_10_Graph_Traversal.pdf",
+        "pageNumber": 6,
+        "topic": "Graph Traversal",
+        "snippet": "BFS vs DFS on Unweighted Graphs: Breadth-First Search explores vertices level by level using a FIFO queue and computes shortest-path hop counts from a source in O(|V| + |E|) time on unweighted graphs; Depth-First Search uses a stack/recursion and classifies back edges to detect cycles in directed graphs."
+      }
+    ]
+  },
+  {
+    "id": "cse2331-binary-search-tree-homework-solutions-1-p1",
+    "title": "BST Node Deletion Mechanics",
+    "conceptTag": "Binary Search Trees",
+    "difficulty": "Easy",
+    "statement": "Consider a Binary Search Tree where you need to delete a node with two children, specifically node $32$, whose successor is node $38$ with an old right child of node $41$. Describe the structural replacement steps required to remove node $32$ and maintain BST properties.",
+    "referenceSolution": "Find the successor of node $32$, which is node $38$. Replace node $32$ with node $38$ as the parent of node $18$ and node $61$. Find the old right child of the successor node $38$, which is node $41$. Replace node $38$'s old location with node $41$ as the left child of node $52$.",
+    "relatedCitations": []
+  },
+  {
+    "id": "cse2331-binary-search-tree-homework-solutions-1-p2",
+    "title": "Properties of Binary Search Trees",
+    "conceptTag": "Binary Search Trees",
+    "difficulty": "Easy",
+    "statement": "Answer the following foundational questions regarding a Binary Search Tree: (1) In general, where is the minimum value of a BST located? (2) In general, where is the maximum value of a BST located? (3) Which nodes are trivial to delete?",
+    "referenceSolution": "(1) The minimum value is located at the leftmost node. (2) The maximum value is located at the rightmost node. (3) Any leaf node is trivial to delete.",
+    "relatedCitations": []
+  },
+  {
+    "id": "cse2331-binary-search-tree-homework-solutions-1-p3",
+    "title": "Order Statistic Search in BST",
+    "conceptTag": "Binary Search Trees",
+    "difficulty": "Medium",
+    "statement": "Given an unbalanced BST augmented with subtree size fields, analyze the following function `BST.Find(k)` which finds the $k$-th smallest element:\n\nfunction BST.Find(k)\n  v = BST.root\n  while v != NIL do\n    leftSize = 0\n    if v.left != NIL then\n      leftSize = v.left.size\n    end if\n    if k == leftSize + 1 then\n      return v.key\n    else if k <= leftSize then\n      v = v.left\n    else\n      k = k - leftSize - 1\n      v = v.right\n    end while\n  return NIL\nend function\n\nExplain why this algorithm takes no more than $O(h)$ time, and write a one-line BST method called `BST.Median()` which returns the median in $O(h)$ time using `BST.Find(k)`.",
+    "referenceSolution": "Each iteration takes $O(1)$ time and moves down one level of the BST. The algorithm visits at most $h+1$ nodes, making the time complexity $O(h)$. The median method can be written as: `BST.Find(⌈BST.root.size / 2 ⌉)`.",
+    "relatedCitations": []
+  },
+  {
+    "id": "cse2331-binary-search-tree-homework-solutions-1-p4",
+    "title": "Balanced BST Generation Complexity",
+    "conceptTag": "Binary Search Trees",
+    "difficulty": "Medium",
+    "statement": "Consider the following pseudocode to generate a BST from an array:\n\nfunction GenerateBST(A)\n  sort(A)\n  return Build(A, 0, len(A)-1)\nend function\n\nfunction Build(A, low, high)\n  if low > high then\n    return null\n  end if\n  mid = ceil((low + high) / 2)\n  node = new Node(A[mid])\n  node.left = Build(A, low, mid - 1)\n  node.right = Build(A, mid + 1, high)\n  return node\nend function\n\nDerive the overall time complexity $T(n)$ for `GenerateBST(A)` in terms of $\\Theta$-notation.",
+    "referenceSolution": "The sorting step takes $T_{sort}(n) = \\Theta(n \\log n)$. The building step follows the recurrence $T_{build}(n) = c + 2T_{build}(n/2) = \\Theta(n)$. Thus, the total time complexity is $T(n) = T_{sort}(n) + T_{build}(n) = \\Theta(n \\log n) + \\Theta(n) = \\Theta(n \\log n)$.",
+    "relatedCitations": []
+  },
+  {
+    "id": "cse2331-binary-search-tree-homework-solutions-1-p5",
+    "title": "Height Bound Proof for BST",
+    "conceptTag": "Binary Search Trees",
+    "difficulty": "Hard",
+    "statement": "Prove that the height $h$ of a Binary Search Tree with $n$ nodes satisfies the inequality $h \\le 2 \\log_2 n$, given the lower bound relation $n \\ge 2^{h/2}$. Show all steps.",
+    "referenceSolution": "Starting from $n \\ge 2^{h/2}$, apply $\\log_2$ on both sides: $\\log_2 n \\ge \\log_2(2^{h/2})$. Simplify the exponent: $\\log_2 n \\ge h/2$. Multiply both sides by $2$: $2 \\log_2 n \\ge h$. Thus, $h \\le 2 \\log_2 n$.",
+    "relatedCitations": []
+  },
+  {
+    "id": "cse2331-hashing-homework-solutions-2-p1",
+    "title": "Chained Hashing Operations",
+    "conceptTag": "Hash Tables",
+    "difficulty": "Easy",
+    "statement": "Suppose that $s$ is a character string and let $H$ be a hash table of size $7$ implemented using chained hashing whose keys are strings. Suppose $H$ uses the hash function $h(S) = \\left( \\sum_{i=0}^{n-1} s[i] \\right) \\pmod 7$ where $S = s[0]s[1]s[2] \\cdots s[n-1]$ is a character string, and characters are converted using their ASCII integer values (e.g., \"a\" = $97$, \"b\" = $98$). Consider the following sequence of operations: Insert(\"kitty\", 12491), Insert(\"sleep\", 953). Determine the resulting contents and structure of the hash table after all operations have executed.",
+    "referenceSolution": "Computing $h(\"kitty\") = (107 + 105 + 116 + 116 + 121) \\pmod 7 = 557 \\pmod 7 = 3$. Computing $h(\"sleep\") = (115 + 108 + 101 + 101 + 112) \\pmod 7 = 537 \\pmod 7 = 4$. Thus, \"kitty\" is placed in bucket $3$ and \"sleep\" is placed in bucket $4$.",
+    "relatedCitations": []
+  },
+  {
+    "id": "cse2331-hashing-homework-solutions-2-p2",
+    "title": "Chained Hashing Kernel Method",
+    "conceptTag": "Hash Tables",
+    "difficulty": "Medium",
+    "statement": "Assume that $H$ is a hash table implemented using chained hashing where the keys are integers and the data are floats. Write a kernel method that takes a float $F$ as input and returns a list containing every key whose data is less than $F$. This method should be written as a kernel method without calling other Hash Table functions.",
+    "referenceSolution": "function HashtableDataBelow(F)\nL = $\\emptyset$\nforeach bucket in H\n  foreach item in bucket\n    if item.data < F\n      Add item.Key to L\n    endif\n  endfor\nendfor\nreturn L\nNote: This takes $\\Theta(nm)$ time where $n$ is the number of buckets and $m$ is the maximum bucket size.",
+    "relatedCitations": []
+  },
+  {
+    "id": "cse2331-hashing-homework-solutions-2-p3",
+    "title": "Two Strings Concatenation with Hash Table",
+    "conceptTag": "Hash Tables",
+    "difficulty": "Hard",
+    "statement": "Let $A[]$ be an array of size $n$ containing strings and let $T$ be a string. Implement an algorithm using a Hash Table to determine if there are two distinct entries $A[i]$ and $A[j]$ ($i \\neq j$) that when concatenated become $T$. Assume the size of the hash table is at least $2n$. Analyze your code to determine the best, expected, and worst-case running times.",
+    "referenceSolution": "function TwoStrings(A[], n, T)\n  H = new HashTable()\n  for i = 1 to n\n    if A[i] is a prefix of T\n      s = T with A[i] removed from the front\n      if H.Member(s) return TRUE\n    endif\n    if A[i] is a suffix of T\n      s = T with A[i] removed from the end\n      if H.Member(s) return TRUE\n    endif\n    H.Insert(A[i])\n  endfor\n  return FALSE\nend function\nBest Case: $\\Theta(1)$ when a match is found immediately in the first few iterations. Expected Case: $\\mathcal{O}(n)$ time. Worst Case: $\\Theta(n^2)$ time when considering string lengths and table searches without early returns.",
+    "relatedCitations": []
+  },
+  {
+    "id": "cse2331-hashing-homework-solutions-2-p4",
+    "title": "Amortized Analysis of Dynamic Table Expansion",
+    "conceptTag": "Hash Tables",
+    "difficulty": "Medium",
+    "statement": "Consider table expansion where we increase the size of the table by a factor of $\\omega > 1$ whenever the table is full. Each insertion without table expansion takes $\\Theta(1)$ time, and table expansion takes $cs$ time where $s$ is the size of the new table. Prove that $n$ insertions into an initially empty table of size $1$ take a total of $\\Theta(n)$ time, yielding an amortized run time of $\\Theta(1)$ per insertion.",
+    "referenceSolution": "Let $T(n)$ be the total time to insert $n$ elements, accounting for standard inserts and expansions. Summing the geometric series of expansion costs $\\sum_{k=1}^{\\log_\\omega n} c \\omega^k$, the total cost evaluates to $\\Theta(n)$. Thus, the amortized time per insertion is $\\Theta(n)/n = \\Theta(1)$.",
+    "relatedCitations": []
+  },
+  {
+    "id": "cse2331-loop-analysis-homework-solutions-p1",
+    "title": "Loop Asymptotic Analysis 1",
+    "conceptTag": "Asymptotic Notation",
+    "difficulty": "Medium",
+    "statement": "Find the tight asymptotic bound $\\Theta$ for the double summation defined by: $T(n) = \\sum_{i=L}^{U} \\sum_{j=i}^{U} c$, where $U$ and $L$ have appropriate linear bounds.",
+    "referenceSolution": "Upper bound: $R(n) \\le \\sum_{k=0}^{\\frac{3n-1}{2}} c \\log_4(3n) = \\frac{3n-1}{2} + 1 c \\log_4(3n) = c(\\frac{3n+1}{2})(\\log_4 n + \\log_4 3) \\le c3n + \\frac{n}{2} \\log_4 n + \\log_4 n = 7cn \\log_4 n$, hence $R(n) \\in O(n \\log n)$. Lower bound yields $R(n) \\in \\Omega(n \\log n)$. Therefore, $R(n) \\in \\Theta(n \\log n)$.",
+    "relatedCitations": []
+  },
+  {
+    "id": "cse2331-loop-analysis-homework-solutions-p2",
+    "title": "Cubic Polynomial Summation Bounds",
+    "conceptTag": "Asymptotic Notation",
+    "difficulty": "Easy",
+    "statement": "Determine the tight asymptotic bound for $S(n) = \\sum_{i=1}^{n} \\frac{n^2 - i^2}{2}$.",
+    "referenceSolution": "Upper bound: $S(n) \\le \\sum_{i=1}^{n} \\frac{n^2}{2} = \\frac{n^3}{4}$, so $S(n) \\in O(n^3)$. Lower bound: $S(n) = \\sum_{i=1}^{n/4} (n^2 - i^2) + \\sum_{i=n/4+1}^{n} (n^2 - i^2) \\ge \\sum_{i=1}^{n/4} (n^2 - \\frac{n^2}{16}) = \\frac{n^3}{64}$, so $S(n) \\in \\Omega(n^3)$. Therefore, $S(n) \\in \\Theta(n^3)$.",
+    "relatedCitations": []
+  },
+  {
+    "id": "cse2331-loop-analysis-homework-solutions-p3",
+    "title": "Nested Loop Polynomial Complexity",
+    "conceptTag": "Asymptotic Notation",
+    "difficulty": "Medium",
+    "statement": "Evaluate the exact asymptotic complexity of $T(n) = \\sum_{i=L}^{U} \\sum_{j=i}^{U} c$.",
+    "referenceSolution": "Using series expansion: $T(n) = c \\sum_{i=L}^{U} (U - i + 1) = c \\sum_{i=1}^{n} i = \\frac{cn(n+1)}{2}$. Therefore, $T(n) \\in \\Theta(n^2)$.",
+    "relatedCitations": []
+  },
+  {
+    "id": "cse2331-loop-analysis-homework-solutions-p4",
+    "title": "Logarithmic Log 3 Bound Analysis",
+    "conceptTag": "Asymptotic Notation",
+    "difficulty": "Hard",
+    "statement": "Find the big-Theta bound for $T(n) = \\sum_{j=1}^{n^4} \\log_3(2n^4)$.",
+    "referenceSolution": "Upper bound: $T(n) \\le \\sum_{j=1}^{n^4} \\log_3(2n^4) = n^4(\\log_3 2 + 4 \\log_3 n) \\le 5n^4 \\log_3 n$, giving $O(n^4 \\log n)$. Lower bound: $T(n) \\ge \\sum_{j=1}^{n^4} \\log_3(n^4) = 4n^4 \\log_3 n$, giving $\\Omega(n^4 \\log n)$. Therefore, $T(n) \\in \\Theta(n^4 \\log n)$.",
+    "relatedCitations": []
+  },
+  {
+    "id": "cse2331-loop-analysis-homework-solutions-p5",
+    "title": "High-Order Polynomial Bound",
+    "conceptTag": "Asymptotic Notation",
+    "difficulty": "Hard",
+    "statement": "Determine the tight asymptotic bound for $T(n) = \\sum_{i=1}^{n^3} c i^{\\frac{3}{2}}$.",
+    "referenceSolution": "Upper bound: $T(n) \\le \\sum_{i=1}^{n^3} c(n^3)^{\\frac{3}{2}} = n^3 c n^{\\frac{9}{2}} = c n^{\\frac{15}{2}}$, yielding $O(n^{\\frac{15}{2}})$. Lower bound splits the sum into two halves, yielding $\\Omega(n^{\\frac{15}{2}})$. Therefore, $T(n) \\in \\Theta(n^{\\frac{15}{2}})$. ",
+    "relatedCitations": []
+  },
+  {
+    "id": "cse2331-loop-analysis-homework-solutions-p6",
+    "title": "Geometric Series Loop Convergence",
+    "conceptTag": "Asymptotic Notation",
+    "difficulty": "Hard",
+    "statement": "Evaluate $T(n) = \\sum_{\\alpha=0}^{n/4} 6n \\left(\\frac{9}{16}\\right)^{\\alpha}$ and find its complexity class.",
+    "referenceSolution": "Upper bound uses infinite geometric series sum: $T(n) \\le 6n \\sum_{\\alpha=0}^{\\infty} (9/16)^{\\alpha} = 6n \\left(\\frac{1}{1 - 9/16}\\right) = \\frac{96}{7}n$, hence $O(n)$. Lower bound gives $T(n) \\ge 6n$, hence $\\Omega(n)$. Therefore, $T(n) \\in \\Theta(n)$.",
+    "relatedCitations": []
+  },
+  {
+    "id": "cse2331-asymptotic-notation-homework-solutions-p1",
+    "title": "Asymptotic Complexity Simplification",
+    "conceptTag": "Asymptotic Notation",
+    "difficulty": "Easy",
+    "statement": "Give the asymptotic complexity of each of the following functions in simplest terms using $\\Theta$ notation. Your solution should have the form $\\Theta(n^w)$ or $\\Theta(\\log(n)^e)$ or $\\Theta(n^w \\log(n)^e)$ or similar.\\n(a) $f(n) = (3n^4 + 8n^2 + 22)^2$\\n(b) $f(n) = \\frac{1}{2}(3n^3 + 6)^2 + \\frac{3}{7}n + 12$\\n(c) $f(n) = \\frac{6n + 7n^2 + 9}{2n + 6n^{1.3} + n^{1.1}}\\n(d) $f(n) = 12^{22} + \\log_3(2384) + e^\\pi$\\n(e) $f(n) = 2^{\\frac{2}{7}} \\log_{12}(\\frac{n^2}{3} + 2n + 16)$\\n(f) $f(n) = 2(3n + \\sqrt{n} + 2)^2 + \\frac{16}{3n} \\cdot \\log_{12}(12n^5 + 66n^2)$\\n(g) $f(n) = 2 \\cdot 5^n + 3 \\cdot 4^{n+3} + 10$\\n(h) $f(n) = 4 \\cdot 5^{2n+3} + 5 \\cdot 2^{4n+1} + 33^{n+0.5}$\\n(i) $f(n) = \\frac{7}{3} \\cdot 6^{2 \\log_6(n^2+1)} + 9^{\\log_2(2n+3)}$",
+    "referenceSolution": "(a) $\\Theta(n^8)$\n(b) $\\Theta(n^6)$\n(c) $\\Theta(n)$\n(d) $\\Theta(1)$\n(e) $\\Theta(\\log n)$\n(f) $\\Theta(n^2)$\n(g) $\\Theta(5^n)$\n(h) $\\Theta(25^n)$ (since $5^{2n+3} = 125 \\cdot 25^n$ and $2^{4n+1} = 2 \\cdot 16^n$)\n(i) $\\Theta(n^4)$",
+    "relatedCitations": []
+  },
+  {
+    "id": "cse2331-asymptotic-notation-homework-solutions-p2",
+    "title": "Proof using Definition of Theta",
+    "conceptTag": "Asymptotic Notation",
+    "difficulty": "Medium",
+    "statement": "Using the formal definition, prove that the function $f(n) = \\frac{\\log_4(3n^2 + n - 1)}{n^4 - 8n^2 + 3n + 32}$ is NOT in $\\Theta(n^2 \\log n)$. Wait, consider the function $f(n) = \\log_4(3n^2 + n - 1)$. Show that $f(n) \\in \\Theta(\\log n)$ by finding constants $c_1, c_2 > 0$ and $n_0 \\in \\mathbb{N}$ such that $c_1 \\log_4(n) \\le f(n) \\le c_2 \\log_4(n)$ for all $n \\ge n_0$.",
+    "referenceSolution": "For $f(n) = \\log_4(3n^2 + n - 1)$, we can bound it for $n \\ge 4$. For lower bound, $3n^2 + n - 1 \\ge n^2$, so $\\log_4(3n^2 + n - 1) \\ge \\log_4(n^2) = 2 \\log_4(n)$. For upper bound, $3n^2 + n - 1 \\le 4n^2$, so $\\log_4(3n^2 + n - 1) \\le \\log_4(4n^2) = 1 + 2 \\log_4(n) \\le c_2 \\log_4(n)$. Thus $c_1 = 1, c_2 = 3, n_0 = 4$ works.",
+    "relatedCitations": []
+  },
+  {
+    "id": "cse2331-asymptotic-notation-homework-solutions-p3",
+    "title": "Limit Theorems for Asymptotic Notation",
+    "conceptTag": "Asymptotic Notation",
+    "difficulty": "Easy",
+    "statement": "Determine whether each of the following statements is true or false. Explain briefly.\\n(a) True or false: If $\\lim_{n \\to \\infty} f(n) = \\infty$ and $\\lim_{n \\to \\infty} g(n) = \\infty$, then $f(n) \\in \\Theta(g(n))$.\\n(b) True. or false: If $\\lim_{n \\to \\infty} f(n) = 5$ and $\\lim_{n \\to \\infty} g(n) = \\infty$, then $f(n) \\in O(g(n))$.\\n(c) True or false: If $\\lim_{n \\to \\infty} f(n) = \\infty$ and $\\lim_{n \\to \\infty} g(n) = 235$, then $f(n) \\in O(g(n))$.\\n(d) True or false: If $f(n) \\in \\Theta(n^2)$ and $g(n) \\in \\Theta(n)$, then $\\frac{f(n)}{g(n)} \\in \\Theta(n)$.",
+    "referenceSolution": "(a) False. Counterexample: let $f(n) = n^2$ and $g(n) = n$, both limits go to infinity, but $f(n) \\notin \\Theta(g(n))$.\n(b) True. A constant function grows slower than a function approaching infinity, so $f(n) = O(g(n))$.\n(c) False. $f(n)$ grows to infinity while $g(n)$ approaches a constant, so $f(n)$ is not bounded above by a constant multiple of $g(n)$.\n(d) True. By definition of Theta, $f(n)/g(n)$ will be bounded between $c_1 n^2 / (d_2 n)$ and $c_2 n^2 / (d_1 n)$, which simplifies to $\\Theta(n)$.",
+    "relatedCitations": []
+  },
+  {
+    "id": "cse2331-probabilistic-analysis-homework-solutions-2-p1",
+    "title": "Probabilistic Analysis with Parameter k",
+    "conceptTag": "Randomized Algorithms",
+    "difficulty": "Medium",
+    "statement": "Consider an algorithm whose running time depends on a random variable $k$. In the best case, $k = 1$ and $T(n) ∈ Θ(1)$. In the worst case, $k = ⌄n⌅$ and $T(n) ∈ Θ(n^{3/2})$. Assuming each possible value of $k$ from $1$ to $⌄n⌅$ is equally likely with probability $\frac{1}{m}$ where $m = ⌄n⌅$, set up and evaluate the expected runtime expression $E[T(n)] = ∑_{q=1}^{m} \text{Prob}(k = q) t(k = q)$.",
+    "referenceSolution": "By summing over all possible values of $k$, we evaluate $E[T(n)] = \frac{1}{m} ⌄n⌅_{q=1} c \frac{q(q+1)(2q+1)}{6}$. Simplifying the polynomial summation yields $E[T(n)] ∈ Θ(m^3) = ⌄n⌅(n^{3/2})$.\n",
+    "relatedCitations": []
+  },
+  {
+    "id": "cse2331-probabilistic-analysis-homework-solutions-2-p2",
+    "title": "Probabilistic Recurrence with Branching Probabilities",
+    "conceptTag": "Randomized Algorithms",
+    "difficulty": "Hard",
+    "statement": "Analyze the expected runtime $E[T(n)]$ of a randomized divide-and-conquer algorithm where for $n > 25$, the recurrence splits based on a randomized threshold $k$. Specifically, suppose $Prob(k ≤ ⌄5n/7⌅) = \frac{5n}{7n}$ and the algorithm satisfies $T(n) ∈ Θ(1)$ for $n ≤ 25$. For $n > 25$, the algorithm runs in time $Θ(n)$ plus $T(n/4)$ with probability $\frac{5n}{7n}$ or $T(n-10)$ with complementary probability $1 - \frac{5n}{7n}$. Write down the full expected value recurrence relation for $E[T(n)]$.",
+    "referenceSolution": "Using total expectation, $E[T(n)] = Θ(n) + Prob(k ≤ ⌄5n/7⌅) E[T(n) | k ≤ ⌄5n/7⌅] + Prob(k > ⌄5n/7⌅) E[T(n) | k > ⌄5n/7⌅]$. Substituting the probabilities gives the piecewise recurrence relation $E[T(n)] ∈ Θ(1)$ for $n ≤ 25$, and $Θ(n) + \frac{5n}{7n} E[T(n/4)] + (1 - \frac{5n}{7n}) E[T(n-10)]$ for $n > 25$.\n",
+    "relatedCitations": []
+  },
+  {
+    "id": "cse2331-probabilistic-analysis-homework-solutions-2-p3",
+    "title": "Asymptotic Bounds via Infinite Series Expansion",
+    "conceptTag": "Randomized Algorithms",
+    "difficulty": "Hard",
+    "statement": "Find the tight asymptotic bound $Θ$ for the recurrence $T(n) ≤ c n^2 + \frac{11}{7} T(n/2)$ for $n > 0$, with base cases running in $Θ(1)$. Show both the lower bound in $΅(n^2)$ and the upper bound using an infinite geometric series expansion.",
+    "referenceSolution": "The lower bound is trivially $T(n) ≥ c n^2$, implying $T(n) ∈ ΅(n^2)$. For the upper bound, expanding the recurrence yields $T(n) ≤ cn^2 [1 + \frac{11}{28} + (\frac{11}{28})^2 + \rfloor]$. Since $\frac{11}{28} < 1$, the geometric series converges to a constant factor, bounding $T(n)$ by $O(n^2)$. Thus, $T(n) ∈ Θ(n^2)$.\n",
+    "relatedCitations": []
+  },
+  {
+    "id": "cse2331-probabilistic-analysis-homework-solutions-2-p4",
+    "title": "Expected Nested Summation Analysis",
+    "conceptTag": "Randomized Algorithms",
+    "difficulty": "Hard",
+    "statement": "Consider an algorithm whose expected runtime is given by the summation $E[T(n)] ∈ ⌄n^2_{i=1} Θ(Θ(Θ(n^2 - i + 1)))$. Let $m = n^2 - i + 1$ to transform the summation index. Compute the tight asymptotic expected bound $Θ$ for $E[T(n)]$.\n\n",
+    "referenceSolution": "By substituting $m = n^2 - i + 1$, the sum transforms into $⌄n^2_{m=1} Θ(Θ(Θ(m)))$. For the upper bound, replacing the inner term with its maximum value $Θ(Θ(Θ(n^2))) = Θ(Θ(Θ(Θ(n)))$ gives $O(n^2 Θ(Θ(Θ(n))))$. Evaluating the lower bound over the upper half of the summation range establishes matching $΅$ and $O$ bounds, resulting in $E[T(n)] ∈ Θ(n^2 Θ(Θ(Θ(n))))$.\n",
+    "relatedCitations": []
+  },
+  {
+    "id": "cse2331-np-completeness-homework-solutions-2-p1",
+    "title": "Verify Island Clique",
+    "conceptTag": "Graph Reductions",
+    "difficulty": "Medium",
+    "statement": "Consider the problem of verifying an island clique. Given a weighted graph $G = (V, E)$, an integer $K$, and a proposed solution $C$ (a list of vertices), write or analyze an algorithm named VerifyIslandClique($G, K, C$) that outputs $TRUE$ if $C$ is an island clique of size $\\ge K$, and $FALSE$ otherwise. An island clique means that $C$ forms a clique and has no edges connecting any vertex in $C$ to any vertex outside of $C$. Analyze its time complexity when $G$ is represented as an Adjacency Matrix and prove that Island Clique $\\in NP$.",
+    "referenceSolution": "Algorithm VerifyIslandClique($G, K, C$):\n// Step 1: check $|C| \\ge K$\nif $|C| < K$ then return $FALSE$\n// Step 2: check $C$ is a clique\nforeach $u \\in C$ do\n  foreach $v \\in C$ do\n    if $(u, v) \\notin G.E$ then return $FALSE$\n  end for\nend for\n// Step 3: check $C$ is disconnected from the rest of the graph\nforeach $u \\in C$ do\n  foreach $v \\in (G.V - C)$ do\n    if $(u, v) \\in G.E$ then return $FALSE$\n  end for\nend for\nreturn $TRUE$\n\nComplexity Analysis: Step 1 takes $O(1)$. Step 2 takes $O(n^3)$ using an adjacency matrix. Step 3 takes $O(n^3)$. Total time is $O(n^3)$, which is polynomial. Thus, Island Clique $\\in NP$.",
+    "relatedCitations": [
+      {
+        "id": "lec15-p05",
+        "sourceFile": "Lecture_15_Reductions.pdf",
+        "pageNumber": 5,
+        "topic": "Graph Reductions",
+        "snippet": "Polynomial-Time Reduction Direction (A <=_p B): To prove problem B is at least as hard as a known hard problem A, construct a polynomial-time transformation mapping any instance x of A to an instance y of B such that x is a YES-instance of A if and only if y is a YES-instance of B."
+      },
+      {
+        "id": "lec15-p10",
+        "sourceFile": "Lecture_15_Reductions.pdf",
+        "pageNumber": 10,
+        "topic": "Graph Reductions",
+        "snippet": "Independent Set and Clique Complement Equivalence: In an undirected graph G = (V, E), a subset S of V is an independent set of size k if and only if S is a clique of size k in the complement graph G_bar = (V, E_bar)."
+      }
+    ]
+  },
+  {
+    "id": "cse2331-np-completeness-homework-solutions-2-p2",
+    "title": "Verify Word Chain",
+    "conceptTag": "Graph Reductions",
+    "difficulty": "Easy",
+    "statement": "Given a list of strings $L$, an integer $K$, and a proposed solution $C$ (a list of strings), analyze the verification algorithm VerifyWordChain($L, K, C$) that returns $TRUE$ if $C$ is a valid word chain of size $K$ (where the last symbol of each string matches the first symbol of the next, and all strings are in $L$). Prove that Word Chain $\\in NP$ by finding its time complexity.",
+    "referenceSolution": "Algorithm VerifyWordChain($L, K, C$):\n// Step 1: verify $|C| = K$\nif size($C$) $\\neq K$ then return $FALSE$\n// Step 2: verify $C \\subseteq L$\nfor $i \\leftarrow 1$ to $K$ do\n  if $c[i] \\notin L$ then return $FALSE$\nend for\n// Step 3: chain condition\nfor $i \\leftarrow 1$ to $K - 1$ do\n  if Last[$C[i]$] $\\neq$ First[$C[i+1]$] then return $FALSE$\nend for\nreturn $TRUE$\n\nComplexity Analysis: Step 1 takes $O(1)$. Step 2 takes $O(nK)$. Step 3 takes $O(K)$. Total time is $O(nK)$, which is polynomial time. Therefore, Word Chain $\\in NP$.",
+    "relatedCitations": [
+      {
+        "id": "lec15-p05",
+        "sourceFile": "Lecture_15_Reductions.pdf",
+        "pageNumber": 5,
+        "topic": "Graph Reductions",
+        "snippet": "Polynomial-Time Reduction Direction (A <=_p B): To prove problem B is at least as hard as a known hard problem A, construct a polynomial-time transformation mapping any instance x of A to an instance y of B such that x is a YES-instance of A if and only if y is a YES-instance of B."
+      },
+      {
+        "id": "lec15-p10",
+        "sourceFile": "Lecture_15_Reductions.pdf",
+        "pageNumber": 10,
+        "topic": "Graph Reductions",
+        "snippet": "Independent Set and Clique Complement Equivalence: In an undirected graph G = (V, E), a subset S of V is an independent set of size k if and only if S is a clique of size k in the complement graph G_bar = (V, E_bar)."
+      }
+    ]
+  },
+  {
+    "id": "cse2331-np-completeness-homework-solutions-2-p3",
+    "title": "Closest Points with L4 Distance",
+    "conceptTag": "Graph Reductions",
+    "difficulty": "Medium",
+    "statement": "Design a brute-force algorithm ClosestPoints($S, \\delta$) to determine if some pair of distinct points $(i, j)$ in a set $S = \\{(x_1, y_1), \\dots, (x_n, y_n)\\}$ has an $L^4$ distance $\\le \\delta$ (where distance is measured as $(x_j - x_i)^4 + (y_j - y_i)^4 \\le \\delta^4$). Show that Closest Points $\\in P$.",
+    "referenceSolution": "Algorithm ClosestPoints($S, \\delta$):\n$z \\leftarrow \\delta^4$\n$n = \\text{size}(S)$\nfor $i \\leftarrow 0$ to $n - 2$ do\n  for $j \\leftarrow i + 1$ to $n - 1$ do\n    $dx \\leftarrow S[j][0] - S[i][0]$\n    $dy \\leftarrow S[j][1] - S[i][1]$\n    if $dx^4 + dy^4 \\le z$ then\n      return $TRUE$\n    end if\n  end for\nend for\nreturn $FALSE$\n\nComplexity Analysis: The nested loops run in $T(n) = O(n^2)$ time, which is polynomial time. Hence, Closest Points $\\in P$.",
+    "relatedCitations": [
+      {
+        "id": "lec15-p05",
+        "sourceFile": "Lecture_15_Reductions.pdf",
+        "pageNumber": 5,
+        "topic": "Graph Reductions",
+        "snippet": "Polynomial-Time Reduction Direction (A <=_p B): To prove problem B is at least as hard as a known hard problem A, construct a polynomial-time transformation mapping any instance x of A to an instance y of B such that x is a YES-instance of A if and only if y is a YES-instance of B."
+      },
+      {
+        "id": "lec15-p10",
+        "sourceFile": "Lecture_15_Reductions.pdf",
+        "pageNumber": 10,
+        "topic": "Graph Reductions",
+        "snippet": "Independent Set and Clique Complement Equivalence: In an undirected graph G = (V, E), a subset S of V is an independent set of size k if and only if S is a clique of size k in the complement graph G_bar = (V, E_bar)."
+      }
+    ]
+  },
+  {
+    "id": "cse2331-np-completeness-homework-solutions-2-p4",
+    "title": "2-Coloring in P",
+    "conceptTag": "Graph Reductions",
+    "difficulty": "Medium",
+    "statement": "Describe an efficient polynomial-time algorithm using Breadth-First Search (BFS) to solve the 2-Coloring problem on a graph $G = (V, E)$, and prove that 2-Coloring $\\in P$.",
+    "referenceSolution": "Algorithm: Initialize every vertex as uncolored. Process each connected component using Breadth-First Search. Give the first vertex any color and put it in a queue. While the queue is not empty, remove vertex $u$, and check each neighbor $v$ of $u$: if $v$ is uncolored, color it the opposite color of $u$ and enqueue $v$; if $v$ has the same color as $u$, return $FALSE$. If all components are processed without conflict, return $TRUE$.\n\nComplexity Analysis: Breadth-First Search takes $O(n + m)$ time, which is polynomial time. Thus, 2-Coloring $\\in P$.",
+    "relatedCitations": [
+      {
+        "id": "lec15-p05",
+        "sourceFile": "Lecture_15_Reductions.pdf",
+        "pageNumber": 5,
+        "topic": "Graph Reductions",
+        "snippet": "Polynomial-Time Reduction Direction (A <=_p B): To prove problem B is at least as hard as a known hard problem A, construct a polynomial-time transformation mapping any instance x of A to an instance y of B such that x is a YES-instance of A if and only if y is a YES-instance of B."
+      },
+      {
+        "id": "lec15-p10",
+        "sourceFile": "Lecture_15_Reductions.pdf",
+        "pageNumber": 10,
+        "topic": "Graph Reductions",
+        "snippet": "Independent Set and Clique Complement Equivalence: In an undirected graph G = (V, E), a subset S of V is an independent set of size k if and only if S is a clique of size k in the complement graph G_bar = (V, E_bar)."
+      }
+    ]
+  },
+  {
+    "id": "cse2331-np-completeness-homework-solutions-2-p5",
+    "title": "Maximum Spanning Tree in P",
+    "conceptTag": "Graph Reductions",
+    "difficulty": "Hard",
+    "statement": "Reduce the Maximum Spanning Tree problem to the Minimum Spanning Tree problem by transforming edge weights. Show that Maximum Spanning Tree $\\in P$ and Maximum Spanning Tree $\\in NP$.",
+    "referenceSolution": "Reduction: Given graph $G = (V, E)$, let $M = \\max_{e \\in E} w(e) + 1$. Set $w'(e) = M - w(e)$ for every edge. Let $C' = (|V| - 1)M - C$. Finding a Minimum Spanning Tree with total cost $\\le C'$ solves the Maximum Spanning Tree problem. The reduction takes $O(|E|)$ time, which is polynomial. Since Minimum Spanning Tree $\\in P$ and Maximum Spanning Tree $\\le_p$ Minimum Spanning Tree, Maximum Spanning Tree $\\in P$. Furthermore, since $P \\subseteq NP$, Maximum Spanning Tree $\\in NP$.",
+    "relatedCitations": [
+      {
+        "id": "lec15-p05",
+        "sourceFile": "Lecture_15_Reductions.pdf",
+        "pageNumber": 5,
+        "topic": "Graph Reductions",
+        "snippet": "Polynomial-Time Reduction Direction (A <=_p B): To prove problem B is at least as hard as a known hard problem A, construct a polynomial-time transformation mapping any instance x of A to an instance y of B such that x is a YES-instance of A if and only if y is a YES-instance of B."
+      },
+      {
+        "id": "lec15-p10",
+        "sourceFile": "Lecture_15_Reductions.pdf",
+        "pageNumber": 10,
+        "topic": "Graph Reductions",
+        "snippet": "Independent Set and Clique Complement Equivalence: In an undirected graph G = (V, E), a subset S of V is an independent set of size k if and only if S is a clique of size k in the complement graph G_bar = (V, E_bar)."
+      }
+    ]
+  },
+  {
+    "id": "cse2331-np-completeness-homework-solutions-2-p6",
+    "title": "3-Clique Cover and 3-Coloring Reduction",
+    "conceptTag": "Graph Reductions",
+    "difficulty": "Hard",
+    "statement": "Prove that 3-Clique Cover is in $NP$ by showing its verification runs in polynomial time. Then, describe how to reduce 3-coloring to 3-clique cover using the complement graph, thereby proving that 3-coloring $\\le_p$ 3-clique cover.",
+    "referenceSolution": "Part 1: Verify that sets $A$, $B$, and $C$ are all cliques by checking that every pair of vertices in each set has an edge, taking $O(|V|^2)$ time with an adjacency matrix. Check that every vertex in $G.V$ belongs to exactly one clique (i.e., they are pairwise disjoint and their union is $V$), taking $O(|V|)$ time. The verification runs in polynomial time, so 3-Clique Cover $\\in NP$.\n\nPart 2: Given an instance of 3-coloring $G=(V, E)$, construct its complement graph $G'=(V, E')$ where $E' = \\{(u, v) \\mid u \\neq v, (u, v) \\notin E\\}$. E' is built by checking all $O(|V|^2)$ pairs, so the reduction runs in polynomial time. Thus, 3-coloring $\\le_p$ 3-clique cover, proving 3-clique cover is NP-complete.",
+    "relatedCitations": [
+      {
+        "id": "lec15-p05",
+        "sourceFile": "Lecture_15_Reductions.pdf",
+        "pageNumber": 5,
+        "topic": "Graph Reductions",
+        "snippet": "Polynomial-Time Reduction Direction (A <=_p B): To prove problem B is at least as hard as a known hard problem A, construct a polynomial-time transformation mapping any instance x of A to an instance y of B such that x is a YES-instance of A if and only if y is a YES-instance of B."
+      },
+      {
+        "id": "lec15-p10",
+        "sourceFile": "Lecture_15_Reductions.pdf",
+        "pageNumber": 10,
+        "topic": "Graph Reductions",
+        "snippet": "Independent Set and Clique Complement Equivalence: In an undirected graph G = (V, E), a subset S of V is an independent set of size k if and only if S is a clique of size k in the complement graph G_bar = (V, E_bar)."
+      }
+    ]
+  },
+  {
+    "id": "cse2331-quicksort-and-probabilistic-analysis-homework-solutions-2-p1",
+    "title": "Random Sized Recursion Analysis I",
+    "conceptTag": "Randomized Algorithms",
+    "difficulty": "Hard",
+    "statement": "Consider the following recursive algorithm. Assume that $\\text{Random}(n)$ takes constant time and returns a number between $1$ and $n$ uniformly randomly.\n\n```\n1: function Func(A[],n)\n2:     if n <= 30 then\n3:         return 1\n4:     end if\n5:     x = 0\n6:     for i = 1 to n do\n7:         for j = 1 to n/3 do\n8:             x = x + A[i] * A[j]\n9:         end for\n10:    end for\n11:    k = Random(n/3)\n12:    x = x + Func(A[], 3k - 1)\n13:    return x\n14: end function\n```\n\n(i) Determine the best case running time and the condition for it to occur.\n(ii) Determine the worst case running time and the condition for it to occur.\n(iii) Determine the expected case running time $E[T(n)]$ and fully justify your solution.",
+    "referenceSolution": "(i) Best case is $\\Theta(n^2)$, which occurs when $k = 1$ in every recursive call.\n(ii) Worst case is $\\Theta(n^3)$, which occurs when $k = n/3$ always.\n(iii) The expected running time satisfies $E[T(n)] \\le c n^2 + \\frac{1}{2} E[T(n/2)] + \\frac{1}{2} E[T(n-1)]$, solving to $E[T(n)] \\in \\Theta(n^2)$ using indicator random variables and domain transformations.",
+    "relatedCitations": []
+  },
+  {
+    "id": "cse2331-quicksort-and-probabilistic-analysis-homework-solutions-2-p2",
+    "title": "Random Sized Recursion Analysis II",
+    "conceptTag": "Randomized Algorithms",
+    "difficulty": "Hard",
+    "statement": "Consider the following algorithm with two recursive calls. Assume $\\text{Random}(n)$ returns a uniform random integer between $1$ and $n$.\n\n```\n1: function Func(A[],n)\n2:     if n <= 22 then\n3:         return 1\n4:     end if\n5:     x = 0\n6:     for i = 1 to n/2 do\n7:         for j = 1 to n/4 do\n8:             x = x + A[i] * A[j]\n9:         end for\n10:    end for\n11:    k = Random(n/5 - 1)\n12:    x = x + Func(A[], 5k)\n13:    x = x + Func(A[], n - 5k)\n14:    return x\n15: end function\n```\n\nDetermine the expected case running time $E[T(n)]$. Fully justify your solution.",
+    "referenceSolution": "By analyzing the probability distribution of $k$ across different ranges and applying the linearity of expectation alongside recursion tree bounds, the expected running time is $E[T(n)] \\in \\Theta(n^2)$.",
+    "relatedCitations": []
+  },
+  {
+    "id": "cse2331-quicksort-and-probabilistic-analysis-homework-solutions-2-p3",
+    "title": "Casino Problem: Bounded Loop with Random Break",
+    "conceptTag": "Randomized Algorithms",
+    "difficulty": "Medium",
+    "statement": "Consider the following algorithm:\n\n```\n1: function Func(A[],n)\n2:     x = 0\n3:     for i = 1 to n^2 do\n4:         k = Random(n)\n5:         if k <= n/5 then\n6:             return x\n7:         end if\n8:         for i = 1 to n do\n9:             x = x + A[i]\n10:        end for\n11:    end for\n12:    return x\n13: end function\n```\n\n(i) Determine the best case running time.\n(ii) Determine the worst case running time.\n(iii) Determine the expected case running time $E[T(n)]$.",
+    "referenceSolution": "(i) Best case is $\\Theta(1)$ when $k \\le n/5$ on the very first iteration.\n(ii) Worst case is $\\Theta(n^3)$ when the loop never breaks early ($k > n/5$ always).\n(iii) Using indicator random variables for the number of times the loop executes before breaking, $E[T(n)] \\in \\Theta(n)$. Setup uses geometric series bounds on success probability $p = 4/5$.",
+    "relatedCitations": []
+  },
+  {
+    "id": "cse2331-quicksort-and-probabilistic-analysis-homework-solutions-2-p4",
+    "title": "Casino Problem: Repeat Until Sentinel",
+    "conceptTag": "Randomized Algorithms",
+    "difficulty": "Medium",
+    "statement": "Consider the following algorithm:\n\n```\n1: function Func(A[],n)\n2:     x = 0\n3:     k = Random(n)\n4:     repeat\n5:         k = Random(n)\n6:         for i = 1 to sqrt(n) do\n7:             x = x + A[i]\n8:         end for\n9:     until k == 42\n10:    return x\n11: end function\n```\n\nDetermine the expected running time $E[T(n)]$.",
+    "referenceSolution": "The probability of not hitting $42$ is $\\frac{n-1}{n}$. The inner loop takes $\\Theta(\\sqrt{n})$ time. By Wald's equation or summation of expected values of geometric trials, the expected running time is $E[T(n)] \\in \\Theta(n^{1.5})$.",
+    "relatedCitations": []
+  },
+  {
+    "id": "cse2331-quicksort-and-probabilistic-analysis-homework-solutions-2-p5",
+    "title": "Casino Problem: Ball Removal Process",
+    "conceptTag": "Randomized Algorithms",
+    "difficulty": "Medium",
+    "statement": "Consider the following algorithm using a bin $B$ containing $2n$ orange balls and $3n$ yellow balls:\n\n```\n1: function Func(n)\n2:     B is a bin of 2n orange balls and 3n yellow balls.\n3:     repeat\n4:         omega = select and remove a random ball from B\n5:         if omega is orange then\n6:             Print \"Success!\"\n7:         else\n8:             for i = 1 to n do\n9:                 Print \"Failure.\"\n10:            end for\n11:        end if\n12:    until omega is orange\n13: end function\n```\n\nDetermine the expected running time $E[T(n)]$.",
+    "referenceSolution": "Let $X$ be the number of yellow balls removed before the first orange ball. The probability of drawing a yellow ball is initially $\\frac{3n}{5n} = \\frac{3}{5}$. Using linearity of expectation and bounding the tail probabilities, $E[T(n)] \\in \\Theta(n)$. Basic loop cost is $cn$ per yellow ball.",
+    "relatedCitations": []
+  },
+  {
+    "id": "cse2331-quicksort-and-probabilistic-analysis-homework-solutions-2-p6",
+    "title": "Randomized Quicksort Partition Recurrence",
+    "conceptTag": "Randomized Algorithms",
+    "difficulty": "Hard",
+    "statement": "Determine the expected running time of the following randomized partition-based divide-and-conquer algorithm where $n = j - i + 1$:\n\n```\n1: function Func(A[],i,j)\n2:     n = j - i + 1\n3:     if n <= 1 then\n4:         return 1\n5:     end if\n6:     x = 0\n7:     for m = i to j do\n8:         x = x + m\n9:     end for\n10:    k = Random(n - 1)\n11:    x = x + Func(A, i, i + k - 1)\n12:    x = x + Func(A, i + k, j)\n13:    return x\n14: end function\n```\n\nAssume $\\text{Random}(n)$ uniformly returns integers between $1$ and $n$.",
+    "referenceSolution": "The recurrence relation for expected time is solved using probabilistic splitting probabilities over the pivot choices. By setting up the integral/summation bounds similar to randomized quicksort, $E[T(n)] \\in \\Theta(n \\log n)$. Lower bound comes from the best-case tree depth and upper bound from average split expansion.",
+    "relatedCitations": []
+  },
+  {
+    "id": "cse2331-recurrence-relations-homework-solutions-p1",
+    "title": "Recurrence Formulation for Nested Loops",
+    "conceptTag": "Recurrence Relations",
+    "difficulty": "Medium",
+    "statement": "Consider a code segment where lines 2 through 4 take $\\Theta(1)$ time and lines 6 through 10 consist of nested loops running from $1$ to $n$, taking $\\Theta(n^2)$ time. If the recursive function calls itself with argument $n-10$ for $n > 6$, formulate the recurrence relation $T(n)$ for this code.",
+    "referenceSolution": "For $n \\le 6$, $T(n) = \\Theta(1)$. For $n > 6$, the recurrence is given by $T(n) = T(n-10) + \\Theta(n^2)$.",
+    "relatedCitations": []
+  },
+  {
+    "id": "cse2331-recurrence-relations-homework-solutions-p2",
+    "title": "Branch Comparison and Worst-Case Recurrence",
+    "conceptTag": "Recurrence Relations",
+    "difficulty": "Hard",
+    "statement": "Given a recursive algorithm with two recursive branches: branch 1 with size $\\lfloor n/6 \\rfloor$ and branch 2 with size $n-6$. The non-recursive work takes $\\Theta(n^2)$ time, and the base case is $T(64) = \\Theta(1)$. Determine which branch represents the worst-case when $n > 64$ and write down the corresponding worst-case recurrence relation.",
+    "referenceSolution": "When $n > 64$, $n-6 > \\lfloor n/6 \\rfloor$, so branch 2 ($n-6$) represents the worst-case. The recurrence relation is $T(n) = \\Theta(1)$ for $n \\le 64$ and $T(n) = T(n-6) + \\Theta(n^2)$ for $n > 64$.",
+    "relatedCitations": []
+  },
+  {
+    "id": "cse2331-recurrence-relations-homework-solutions-p3",
+    "title": "Polynomial Recurrence Solution via Expansion",
+    "conceptTag": "Recurrence Relations",
+    "difficulty": "Hard",
+    "statement": "Solve the recurrence relation $T(n) = c n^2 + c(n-15)^2 + T(n-30)$ using the expansion method (unrolling), and determine its tight asymptotic bound $\\Theta(f(n))$.",
+    "referenceSolution": "Expanding the recurrence yields $T(n) = c \\sum_{i=0}^{k} (n-15i)^2 + T(n-15k)$. Setting $n - 15k = 0$ gives $k = n/15$. Evaluating the summation leads to $T(n) = 15^2 c \\sum_{i=1}^{k} i^2 + c = 15^2 c \\frac{k(k+1)(2k+1)}{6} + c$, which simplifies to $T(n) \\in \\Theta(k^3) = \\Theta(n^3)$.",
+    "relatedCitations": []
+  },
+  {
+    "id": "cse2331-recurrence-relations-homework-solutions-p4",
+    "title": "Nested Radical Recurrence Analysis",
+    "conceptTag": "Recurrence Relations",
+    "difficulty": "Hard",
+    "statement": "Find the tight asymptotic bound $\\Theta(f(n))$ for the recurrence $T(n) = 2c + T(n^{1/4})$, with base case $T(2) = c$.",
+    "referenceSolution": "Unrolling the recurrence $k$ times gives $T(n) = ck + T(n^{1/2^k})$. Setting the argument inside the base case $n^{1/2^k} = 2$, we find $\\log_2(n^{1/2^k}) = 1$, which implies $\\frac{1}{2^k} \\log_2 n = 1$, yielding $k = \\log_2(\\log_2 n)$. Thus, $T(n) = c \\log_2(\\log_2 n) + c$, resulting in $T(n) \\in \\Theta(\\log(\\log n))$.ist",
+    "relatedCitations": []
+  },
+  {
+    "id": "cse2331-recurrence-relations-homework-solutions-p5",
+    "title": "Exponential Growth Recurrence Lower Bound",
+    "conceptTag": "Recurrence Relations",
+    "difficulty": "Medium",
+    "statement": "Analyze the lower bound of the recurrence $T(n) \\ge c_n + 3T(n-6)$ given that $T(5) = c$, by unrolling the inequality to find a general lower bound in terms of an exponential function.",
+    "referenceSolution": "Unrolling the inequality gives $T(n) \\ge 3T(n-6) = 3^2 T(n-12) = 3^3 T(n-18) = 3^k T(n-6k)$. Setting $n - 6k = 5$ yields $k = \\frac{n-5}{6}$. Substituting this back gives $T(n) \\ge 3^{\\frac{n-5}{6}} c = 3^{-5/6} c \\cdot (3^{1/6})^n$, so $T(n) \\in \\Omega((3^{1/6})^n)$.",
+    "relatedCitations": []
+  },
+  {
+    "id": "cse2331-recurrence-relations-homework-solutions-p6",
+    "title": "Master-Style Parameterized Recurrence Evaluation",
+    "conceptTag": "Recurrence Relations",
+    "difficulty": "Hard",
+    "statement": "Consider the recurrence $T(n) = cn + \\alpha c n \\left(\\frac{\\alpha}{\\beta}\\right) + \\alpha^2 T\\left(\\frac{n}{\\beta^2}\\right)$ where $\\alpha < \\beta$. Using expansion, show that $T(n) \\in \\Theta(n)$.",
+    "referenceSolution": "Expanding the recurrence yields $T(n) = cn \\sum_{i=0}^{k-1} \\left(\\frac{\\alpha}{\\beta}\\right)^i + \\alpha^k T\\left(\\frac{n}{\\beta^k}\\right)$. Since $\\alpha < \\beta$, the ratio $\\frac{\\alpha}{\\beta} < 1$. The sum converges to a constant times $cn$, giving $O(n)$ upper bound and $\\Omega(n)$ lower bound, leading to $T(n) \\in \\Theta(n)$.",
+    "relatedCitations": []
+  }
+]
