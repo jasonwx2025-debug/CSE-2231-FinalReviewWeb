@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { MathText } from "./MathText";
 
 interface ProblemCitationItem {
@@ -382,8 +382,7 @@ export default function ReviewWorkbench() {
                     </span>
                     {generatedProblem && (
                       <span className="rounded-md bg-purple-50 px-2 py-0.5 text-xs font-semibold text-purple-700">
-                        {studyMode === "variant" ||
-                        generatedProblem.id.startsWith("var-")
+                        {generatedProblem.id.startsWith("var-")
                           ? "AI Exam Variant"
                           : "AI Lecture Drill"}
                       </span>
